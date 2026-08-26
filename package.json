@@ -1,0 +1,35 @@
+{
+  "name": "math-drop-game",
+  "version": "1.0.0",
+  "description": "Falling Numbers Quick Arithmetic Game for Kids & Students",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build.js",
+    "test": "node tests/runner.js"
+  },
+  "keywords": [
+    "math",
+    "game",
+    "arithmetic",
+    "education",
+    "javascript"
+  ],
+  "author": "Srinivas5773",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverage": true,
+    "coverageDirectory": "coverage",
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  }
+}

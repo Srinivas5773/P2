@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Drop - Falling Numbers Quick Arithmetic</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Top Header -->
+        <header id="header">
+            <div class="logo">
+                <span class="logo-icon">⭐</span>
+                <h1>MATH <span>DROP</span></h1>
+            </div>
+            <!-- Header Difficulty Mode Tabs -->
+            <div id="difficulty-selector" class="mode-bar">
+                <span class="mode-label">MODE:</span>
+                <button class="diff-btn active" data-diff="easy">🟢 Easy (Kids)</button>
+                <button class="diff-btn" data-diff="medium">🟡 Medium</button>
+                <button class="diff-btn" data-diff="hard">🔴 Hard</button>
+            </div>
+            <div class="header-controls">
+                <button id="sound-btn" class="icon-btn" title="Toggle Sound">🔊</button>
+                <button id="pause-btn" class="icon-btn" title="Pause Game">⏸️</button>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main id="game-view">
+            <!-- HUD Stats Overlay -->
+            <div id="hud">
+                <div class="hud-box">
+                    <span class="hud-label">Score</span>
+                    <span class="hud-val" id="score-val">0</span>
+                </div>
+                <div class="hud-box">
+                    <span class="hud-label">Combo</span>
+                    <span class="hud-val streak" id="combo-val">1x</span>
+                </div>
+                <div class="hud-box">
+                    <span class="hud-label">Lives</span>
+                    <div id="lives-container">
+                        <span class="heart">❤️</span>
+                        <span class="heart">❤️</span>
+                        <span class="heart">❤️</span>
+                    </div>
+                </div>
+                <div class="hud-box">
+                    <span class="hud-label">High Score</span>
+                    <span class="hud-val high" id="highscore-val">0</span>
+                </div>
+            </div>
+
+            <!-- Game Canvas Viewport -->
+            <div id="canvas-wrapper">
+                <canvas id="game-canvas" width="800" height="500"></canvas>
+            </div>
+
+            <!-- Bottom Control Controls -->
+            <div id="input-controls">
+                <!-- Multiple Choice Quick Bubbles (For Kids / Touch) -->
+                <div id="choice-bubbles">
+                    <button class="bubble-btn" id="bubble-0">?</button>
+                    <button class="bubble-btn" id="bubble-1">?</button>
+                    <button class="bubble-btn" id="bubble-2">?</button>
+                    <button class="bubble-btn" id="bubble-3">?</button>
+                </div>
+
+                <!-- Manual Numpad / Type Input -->
+                <div id="numpad-wrapper">
+                    <input type="text" id="answer-input" placeholder="Type answer or click bubble..." autocomplete="off" autofocus>
+                    <button id="submit-btn" class="btn-primary">SUBMIT</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Game Over / Start Modal -->
+        <div id="game-modal" class="modal-backdrop">
+            <div class="modal-card">
+                <h2 id="modal-title">🎉 Welcome to MATH DROP!</h2>
+                <p id="modal-desc">Catch the falling math expressions (+, -, ×, ÷) before they hit the ground!</p>
+                
+                <!-- Prominent Mode Selector in Start Screen -->
+                <div class="modal-mode-select">
+                    <h3>SELECT GAME MODE:</h3>
+                    <div class="modal-mode-options">
+                        <button class="modal-mode-btn active" data-diff="easy">
+                            <span class="btn-title">🟢 Easy (Kids)</span>
+                            <span class="btn-desc">Numbers 1-10 (+, -, ×, ÷) • Slow Speed</span>
+                        </button>
+                        <button class="modal-mode-btn" data-diff="medium">
+                            <span class="btn-title">🟡 Medium Mode</span>
+                            <span class="btn-desc">Numbers up to 30 (+, -, ×, ÷) • Medium Speed</span>
+                        </button>
+                        <button class="modal-mode-btn" data-diff="hard">
+                            <span class="btn-title">🔴 Hard (Pro)</span>
+                            <span class="btn-desc">Numbers up to 100 (+, -, ×, ÷) • Fast Speed</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="modal-stats" class="hidden">
+                    <div class="final-stat">Final Score: <strong id="final-score">0</strong></div>
+                    <div class="final-stat">Best Streak: <strong id="final-streak">0</strong></div>
+                    <div class="final-stat">Problems Solved: <strong id="final-solved">0</strong></div>
+                </div>
+                <button id="start-btn" class="btn-primary large">🚀 START GAME</button>
+            </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="toast-container"></div>
+    </div>
+
+    <!-- Standalone Application Script (Compatible with file:// protocol) -->
+    <script src="src/app.js"></script>
+</body>
+</html>

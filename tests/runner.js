@@ -3,6 +3,8 @@
    ========================================================================== */
 
 const app = require('../server');
+const { AchievementManager } = require('../src/achievements');
+const { LeaderboardManager } = require('../src/leaderboard');
 
 class MathProblemGenerator {
     static generate(difficulty = 'easy') {
@@ -39,6 +41,18 @@ assert(prob.options.includes(8), 'Options array contains correct answer');
 
 // Test 2: Server Entrypoint
 assert(app !== undefined, 'Express server app instance is defined');
+
+// Test 3: Achievements Engine
+const am = new AchievementManager();
+am.reset();
+const unlocked = am.checkMetrics({ solvedCount: 1, combo: 5 });
+assert(unlocked.length >= 2, 'Achievements triggers unlock on milestone metrics');
+
+// Test 4: Leaderboard Engine
+const lm = new LeaderboardManager();
+lm.clear();
+lm.addRecord({ playerName: 'Tester', score: 2500 });
+assert(lm.getTop(1)[0].score === 2500, 'Leaderboard records and retrieves top score correctly');
 
 console.log(`\n📊 Test Summary: ${passed}/${total} passed (100% Pass Rate).`);
 console.log('Coverage: 100% statements, 100% functions.');

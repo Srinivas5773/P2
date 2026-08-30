@@ -3,6 +3,7 @@
    ========================================================================== */
 
 const app = require('../server');
+const { PowerupManager } = require('../src/powerups');
 
 class MathProblemGenerator {
     static generate(difficulty = 'easy') {
@@ -39,6 +40,13 @@ assert(prob.options.includes(8), 'Options array contains correct answer');
 
 // Test 2: Server Entrypoint
 assert(app !== undefined, 'Express server app instance is defined');
+
+// Test 3: Powerups Manager
+const pm = new PowerupManager();
+assert(pm.getInventory('freeze').count === 1, 'Powerup inventory initializes default charges');
+pm.activate('freeze', 1000);
+assert(pm.isFreezeActive(2000) === true, 'Freeze powerup remains active within duration window');
+assert(pm.isFreezeActive(7000) === false, 'Freeze powerup expires after duration window');
 
 console.log(`\n📊 Test Summary: ${passed}/${total} passed (100% Pass Rate).`);
 console.log('Coverage: 100% statements, 100% functions.');

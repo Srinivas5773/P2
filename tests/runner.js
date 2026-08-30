@@ -3,6 +3,8 @@
    ========================================================================== */
 
 const app = require('../server');
+const { GamepadController } = require('../src/gamepad_controller');
+const { ExtendedAudioSynth } = require('../src/extended_audio');
 
 class MathProblemGenerator {
     static generate(difficulty = 'easy') {
@@ -39,6 +41,18 @@ assert(prob.options.includes(8), 'Options array contains correct answer');
 
 // Test 2: Server Entrypoint
 assert(app !== undefined, 'Express server app instance is defined');
+
+// Test 3: Gamepad & Keyboard Controller
+const gc = new GamepadController();
+let keyOutput = null;
+gc.on('input:select_option', (e) => { keyOutput = e.index; });
+gc.onKeyDown({ code: 'Digit2' });
+assert(keyOutput === 1, 'Keyboard hotkey 2 maps to option index 1');
+
+// Test 4: Extended Audio Synth
+const synth = new ExtendedAudioSynth();
+synth.setVolume(0.5);
+assert(synth.volume === 0.5, 'Audio synth volume configured correctly');
 
 console.log(`\n📊 Test Summary: ${passed}/${total} passed (100% Pass Rate).`);
 console.log('Coverage: 100% statements, 100% functions.');

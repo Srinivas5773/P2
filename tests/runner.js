@@ -3,6 +3,8 @@
    ========================================================================== */
 
 const app = require('../server');
+const { CustomDifficultyBuilder } = require('../src/custom_difficulty');
+const { ThemeManager } = require('../src/theme_manager');
 
 class MathProblemGenerator {
     static generate(difficulty = 'easy') {
@@ -39,6 +41,17 @@ assert(prob.options.includes(8), 'Options array contains correct answer');
 
 // Test 2: Server Entrypoint
 assert(app !== undefined, 'Express server app instance is defined');
+
+// Test 3: Custom Difficulty Builder
+const builder = new CustomDifficultyBuilder({ allowedOperators: ['*'], minOperand: 2, maxOperand: 5 });
+const cprob = builder.generateProblem();
+assert(cprob.operator === '*', 'Custom generator respects operator restriction');
+assert(cprob.answer === cprob.num1 * cprob.num2, 'Custom multiplication calculation is accurate');
+
+// Test 4: Theme Manager
+const tm = new ThemeManager();
+const th = tm.setTheme('neon_arcade');
+assert(th.id === 'neon_arcade', 'Theme manager switches to neon_arcade');
 
 console.log(`\n📊 Test Summary: ${passed}/${total} passed (100% Pass Rate).`);
 console.log('Coverage: 100% statements, 100% functions.');
